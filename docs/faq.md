@@ -12,18 +12,19 @@ This document is informative. It adds no requirements. Every answer points to th
 2. [What exactly is verified, and what is not?](#2--what-exactly-is-verified-and-what-is-not)
 3. [Where does it attach in my stack?](#3--where-does-it-attach-in-my-stack)
 4. [How does it fit with the standards I already use?](#4--how-does-it-fit-with-the-standards-i-already-use)
-5. [How is this different from ZKML, TEEs, formal verification, or interpretability?](#5--how-is-this-different-from-zkml-tees-formal-verification-or-interpretability)
-6. [Is Proof-of-Control necessary if I run open-source, open-weights, or local AI?](#6--is-proof-of-control-necessary-if-i-run-open-source-open-weights-or-local-ai)
-7. [What does a verifier actually learn about my system?](#7--what-does-a-verifier-actually-learn-about-my-system)
-8. [Which Verifiability Tier do I need?](#8--which-verifiability-tier-do-i-need)
-9. [Has anyone actually built this?](#9--has-anyone-actually-built-this)
-10. [What technology is it built on?](#10--what-technology-is-it-built-on)
-11. [Is the evidence post-quantum safe?](#11--is-the-evidence-post-quantum-safe)
-12. [When will someone require this of me?](#12--when-will-someone-require-this-of-me)
-13. [Does this change our liability exposure?](#13--does-this-change-our-liability-exposure)
-14. [Is this a real certification, or a badge?](#14--is-this-a-real-certification-or-a-badge)
-15. [Where is the standard right now?](#15--where-is-the-standard-right-now)
-16. [Who owns it, and under what license?](#16--who-owns-it-and-under-what-license)
+5. [We already have guardrails and an agent harness. Why do we need Proof-of-Control?](#5--we-already-have-guardrails-and-an-agent-harness-why-do-we-need-proof-of-control)
+6. [How is this different from ZKML, TEEs, formal verification, or interpretability?](#6--how-is-this-different-from-zkml-tees-formal-verification-or-interpretability)
+7. [Is Proof-of-Control necessary if I run open-source, open-weights, or local AI?](#7--is-proof-of-control-necessary-if-i-run-open-source-open-weights-or-local-ai)
+8. [What does a verifier actually learn about my system?](#8--what-does-a-verifier-actually-learn-about-my-system)
+9. [Which Verifiability Tier do I need?](#9--which-verifiability-tier-do-i-need)
+10. [Has anyone actually built this?](#10--has-anyone-actually-built-this)
+11. [What technology is it built on?](#11--what-technology-is-it-built-on)
+12. [Is the evidence post-quantum safe?](#12--is-the-evidence-post-quantum-safe)
+13. [When will someone require this of me?](#13--when-will-someone-require-this-of-me)
+14. [Does this change our liability exposure?](#14--does-this-change-our-liability-exposure)
+15. [Is this a real certification, or a badge?](#15--is-this-a-real-certification-or-a-badge)
+16. [Where is the standard right now?](#16--where-is-the-standard-right-now)
+17. [Who owns it, and under what license?](#17--who-owns-it-and-under-what-license)
 
 ---
 
@@ -70,7 +71,7 @@ Proof-of-Control emits evidence at the moment of execution, for **control-govern
 * **Tamper-evident.** The record cannot be altered without the alteration showing.
 * **Transparent.** Explicit about its residual trust assumptions.
 
-**What it covers is what you declared.** Proof-of-Control evidences the control-governed actions in your declared scope. It is not a claim that every action an agent took is on the record, and the difference between those two matters ([question 8](#8--which-verifiability-tier-do-i-need)).
+**What it covers is what you declared.** Proof-of-Control evidences the control-governed actions in your declared scope. It is not a claim that every action an agent took is on the record, and the difference between those two matters ([question 9](#9--which-verifiability-tier-do-i-need)).
 
 <p align="center">
   <picture>
@@ -110,9 +111,9 @@ Nothing above the boundary is judged. Nothing below it has to be exposed. The bo
 
 ## 4 · How does it fit with the standards I already use?
 
-Proof-of-Control complements the standards you already run by supplying the evidence they depend on. Threat models (MITRE ATLAS) define failure modes. Control catalogs (NIST AI RMF, ISO/IEC 42001) define the rules. Runtime gateways (CSA AARM) enforce them. Proof-of-Control is not another framework: it produces the tamper-evident evidence that the specified controls held.
+Proof-of-Control complements the standards you already run by supplying the evidence they depend on. Threat models (MITRE ATLAS) define failure modes. Control catalogs (NIST AI RMF, ISO/IEC 42001) define the rules. Runtime gateways (CSA AARM) enforce them. Proof-of-Control is not another framework: systems that conform to it produce a tamper-evident record that the specified controls held.
 
-* **SOC 2.** SOC 2 attests to organizational processes through point-in-time auditor sampling: *did the company follow its policies over the audit period?* Proof-of-Control produces cryptographic evidence of execution: *did this agent stay within bounds at 14:02:03 UTC?* The two compose naturally, and Proof-of-Control replaces nothing.
+* **SOC 2.** SOC 2 attests to organizational processes through periodic, sample-based auditor review: *did the company follow its policies over the audit period?* Systems that conform to Proof-of-Control produce cryptographic evidence of execution: *did this agent stay within bounds at 14:02:03 UTC?* The two compose naturally, and Proof-of-Control replaces nothing.
 * **CSA AARM.** AARM intercepts and enforces tool calls: approve, modify, defer, deny. Proof-of-Control records those enforcement events in an openly verifiable form. Complementary halves, not competitors.
 * **Protocol foundations.** Open foundations govern code repositories and specifications. They do not certify enterprise deployments and they do not underwrite risk. The Advanced AI Society works alongside them, bridging an open specification to what buyers, assessors, and insurers can rely on.
 
@@ -122,7 +123,21 @@ Crosswalks to eleven frameworks are published in the repository: NIST AI RMF, IS
 
 ---
 
-## 5 · How is this different from ZKML, TEEs, formal verification, or interpretability?
+## 5 · We already have guardrails and an agent harness. Why do we need Proof-of-Control?
+
+Guardrails and harnesses decide what an agent is allowed to do. Proof-of-Control is about showing that they worked, to someone who has no reason to trust you.
+
+Some guardrails live inside the model: system prompts, alignment training, one model checking another. The model decides whether to follow them, and a crafted input can override them.
+
+Others live outside the model: scoped credentials, tool allowlists, gateways, sandboxes, policy engines. The system blocks what they forbid, whatever the model decides. The record that they fired still comes from the operator's own systems, and a misconfigured, bypassed or disabled gateway can still write a clean log.
+
+Proof-of-Control does not replace your guardrails. Systems that conform to it turn each decision your guardrails make into a tamper-evident record anyone can openly verify. At Verifiability Tier 4, that record is a condition of the action: no evidence, no action.
+
+**More:** [How this differs from SOC 2, confidential computing, and Zero Trust](standards-landscape.md) · [Which Verifiability Tier do I need?](#9--which-verifiability-tier-do-i-need)
+
+---
+
+## 6 · How is this different from ZKML, TEEs, formal verification, or interpretability?
 
 Each of these answers a different question, and most of the confusion about what this standard covers comes from conflating them.
 
@@ -145,7 +160,7 @@ ZKML, TEE attestation, and verifiable computation are mechanisms that can delive
 
 ---
 
-## 6 · Is Proof-of-Control necessary if I run open-source, open-weights, or local AI?
+## 7 · Is Proof-of-Control necessary if I run open-source, open-weights, or local AI?
 
 Yes. Openness and verification address different questions.
 
@@ -168,7 +183,7 @@ Open verification is a property of the evidence, not a demand on your architectu
 
 ---
 
-## 7 · What does a verifier actually learn about my system?
+## 8 · What does a verifier actually learn about my system?
 
 A verifier learns whether a control held, without being shown what the action touched. What is public is the method: the specification, the validation algorithms, and the verification tooling. Evidence tokens carry cryptographic claims about control adherence, and omit raw prompt data, model weights, and underlying records.
 
@@ -176,13 +191,13 @@ The standard requires this rather than recommending it:
 
 * **Privacy-preserving provenance ([C1.4](../0.1/en/0x10-C01-Provenance.md)).** Where data is subject to minimization, provenance records retain digests, commitments, or redacted derivations, never raw payloads. An external verifier can confirm a claim about a confidential input without being shown it.
 * **Privacy-preserving verification ([C2.3](../0.1/en/0x10-C02-Privacy.md)).** Where Tier 3 evidence would re-leak protected inputs, the implementation substitutes a zero-knowledge proof, a selective disclosure, or a commitment, and an external verifier validates it without seeing the inputs.
-* **Evidence handling for protected data ([C2.4](../0.1/en/0x10-C02-Privacy.md)).** The evidence store must not become a second copy of the data the domain protects. Retained evidence carries only derived forms, enforced by the pipeline schema rather than by convention: an auditor tests this by attempting to write a raw payload through the pipeline, which must fail. A documented procedure reconciles data-subject deletion requests with tamper-evident evidence, for example by crypto-shredding encrypted payloads while retaining hash-bound proofs.
+* **Evidence handling for protected data ([C2.4](../0.1/en/0x10-C02-Privacy.md)).** The evidence store must not become a second copy of the data the domain protects. Retained evidence carries only derived forms, enforced by the pipeline schema rather than by convention: an auditor tests this by attempting to write a raw payload through the pipeline, which must fail. A documented procedure reconciles data-subject deletion requests with tamper-evident records, for example by crypto-shredding encrypted payloads while retaining hash-bound proofs.
 
 Two honest caveats. Metadata stays inferable: tool-call frequency and timing can be read from a record even when its contents cannot. And the strongest privacy-preserving mechanisms are the least mature, which is why [Appendix B](../0.1/en/0x91-Appendix-B_Proof-Mechanism-Inventory.md) rates each one. What you disclose per domain is your decision, and the trust-assumption disclosure ([C10.2](../0.1/en/0x10-C10-Conformance-and-Disclosure.md)) is where it becomes visible.
 
 ---
 
-## 8 · Which Verifiability Tier do I need?
+## 9 · Which Verifiability Tier do I need?
 
 The Verifiability Tiers match evidence strength to operational risk.
 
@@ -215,7 +230,7 @@ None of this discards the assurance you already have. A Tier 2 attestation resti
 
 ---
 
-## 9 · Has anyone actually built this?
+## 10 · Has anyone actually built this?
 
 Yes. The repository provides three complementary artifacts.
 
@@ -241,7 +256,7 @@ The pipeline has been exercised in software and inside a real Intel TDX trust do
 
 ---
 
-## 10 · What technology is it built on?
+## 11 · What technology is it built on?
 
 Proof-of-Control builds on established cryptographic primitives and invents none of them: trusted execution environments, zero-knowledge proofs, append-only transparency logs, verifiable computation, and digital signature schemes.
 
@@ -267,7 +282,7 @@ Proof-of-Control specifies required evidence properties rather than mandating to
 
 ---
 
-## 11 · Is the evidence post-quantum safe?
+## 12 · Is the evidence post-quantum safe?
 
 Yes. Requirement [C6.3.5](../0.1/en/0x10-C06-Security.md) (Level 3) mandates that where evidence retention exceeds the unforgeability horizon of classical algorithms, implementations deploy a post-quantum or hybrid signature scheme (for example FIPS 204 ML-DSA), or re-anchor and re-sign retained evidence under a current scheme before that horizon lapses. **Evidence is only worth what its signature is worth at the moment it is examined.**
 
@@ -285,7 +300,7 @@ Hybrid costs 64 bytes more than post-quantum alone and covers both cases, making
 
 ---
 
-## 12 · When will someone require this of me?
+## 13 · When will someone require this of me?
 
 Proof-of-Control is open for public comment through 30 October 2026. No buyer or regulator mandates it by name today, and four stakeholders already demand the evidence properties it produces.
 
@@ -313,13 +328,13 @@ The trigger is behavioural rather than calendar-based: the first time a counterp
 
 ---
 
-## 13 · Does this change our liability exposure?
+## 14 · Does this change our liability exposure?
 
 **This section describes operational risk posture and is not legal advice.**
 
 Proof-of-Control changes what you are able to show. It does not change what a court will conclude.
 
-1. **Evidence during execution, not rights after a dispute.** A contract establishes a legal right and provides no independent means to exercise it, and exercising it requires the cooperation of the party you would be exercising it against. Proof-of-Control generates tamper-evident evidence at execution, verifiable by a party who does not have to trust you, whether or not a dispute ever arises.
+1. **Evidence during execution, not rights after a dispute.** A contract establishes a legal right and provides no independent means to exercise it, and exercising it requires the cooperation of the party you would be exercising it against. Systems that conform to Proof-of-Control generate a tamper-evident record at execution, verifiable by a party who does not have to trust you, whether or not a dispute ever arises.
 2. **Accountability where prevention fails.** Government guidance on agent-tool protocols concludes that the most serious risks cannot be blocked at the interface. Where a risk cannot be prevented, the record of what happened is the remaining control.
 3. **Attribution for API and platform providers.** For frontier labs and API providers, evidence generated at the boundary distinguishes an interface being invoked from what a downstream agent did with it.
 4. **Scoped and binary.** Evidence covers the control-governed actions in your declared scope, and shows whether a control held rather than what anyone intended.
@@ -332,7 +347,7 @@ Proof-of-Control changes what you are able to show. It does not change what a co
 
 ---
 
-## 14 · Is this a real certification, or a badge?
+## 15 · Is this a real certification, or a badge?
 
 Proof-of-Control defines three conformance stages, set at bars comparable to established security certifications.
 
@@ -359,7 +374,7 @@ Every stage requires the same trust-assumption disclosure, which is what makes t
 
 ---
 
-## 15 · Where is the standard right now?
+## 16 · Where is the standard right now?
 
 Proof-of-Control is Working Draft v0.1, open for public comment through 30 October 2026.
 
@@ -382,7 +397,7 @@ Normative chapters C1 to C10 are under version control in the repository. Open w
 
 ---
 
-## 16 · Who owns it, and under what license?
+## 17 · Who owns it, and under what license?
 
 * **Open licence (Apache 2.0).** The specification, schemas, and reference code are public goods. Anyone can implement, translate, or build commercial products on Proof-of-Control without paying tolls or royalties.
 * **Protected mark.** The Proof-of-Control certification mark is a protected trademark, so that only assessed systems can claim conformance and vendors cannot self-certify.
