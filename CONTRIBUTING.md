@@ -5,7 +5,7 @@ working-group consensus, and stewarded by the
 **[Advanced AI Society](https://advancedaisociety.org/)**.
 
 > **The front door for contributing is [advancedaisociety.org](https://advancedaisociety.org/) —
-> sign up there to join a working group or become a member.**
+> sign up there to join a working group.**
 
 ## Ways to Contribute
 

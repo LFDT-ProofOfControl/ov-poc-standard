@@ -163,7 +163,7 @@ organizations, who are named in the [Acknowledgments](../0.1/en/0x01-Frontispiec
 Proof-of-Control standard as a public good.** It brings
 together the founding members and working groups that draft the standard, and it administers the
 standards process. Co-chairs Ken Huang and Tricia Wang lead the effort with the Society's members
-and the industry founding contributors. To become a member,
+and the industry founding contributors. To take part,
 **[sign up at advancedaisociety.org](https://advancedaisociety.org/)**.
 
 The standard is built to be independent of any single company, including Advanced AI Society.
