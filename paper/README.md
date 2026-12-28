@@ -63,10 +63,11 @@ be produced at machine speed, at a cost a deployment can carry? Everything in Se
   naive re-evaluation grows linearly.
 * **We measured what an auditor pays.** Merkle inclusion proofs turn a 123 MB chain download
   into a 544-byte proof for verifying a single action.
-* **We ran 2,000 randomized workflows** (70% ordinary work, 30% probing the boundaries) to
+* **We ran randomized workflows** (70% ordinary work, 30% probing the boundaries) to
   measure how much legitimate work verification refuses — and found the result we did not
-  expect: a monitor that watches the whole path refuses 42% of legitimate work unless the
-  policy gives it an explicit declassification point.
+  expect: a monitor that watches the whole path refuses 42% in the initial pilot and 44.8%
+  in the corrected declassification-frontier baseline unless the policy gives it an explicit,
+  monitor-verifiable declassification point.
 * **We compared post-quantum signatures**, chose the anchoring interval by measurement, and
   measured the batching that removes most of the signing cost.
 
@@ -128,15 +129,14 @@ differs. Section titles are plain declaratives ("The Problem", "Does It Actually
 1. **Co-author consent.** The author list is limited to those who have reviewed the manuscript
    and consented to authorship: currently Jim Schwoebel, Tricia Wang, and Ken Huang. We will
    add all co-authors after reviewing the draft and consenting.
-2. **Citation verification.** Entries in `references.bib` marked `[verify]` (Bandara et al.
-   AI Trust OS, Chen et al. TraceSafe-Bench, Xie et al. SCR-Bench, Web 7.0 Verifiable Trust
-   Circles, Catena-X AI Service KIT, MindXO KRI, and the arXiv:2603.16586 author list) carry
-   metadata reported in secondary sources — confirm against the primary literature and fill
-   in full author lists, venues, and identifiers.
-3. **Numbers refresh.** The requirement count (111), threat count (32), and coverage table
+2. **Citation verification.** The unverified `[verify]` secondary-source entries were removed
+   from `references.bib` (as noted in its header), and the remaining 67 citations have been
+   checked against primary sources (fixing author spelling, broken URLs, and IETF draft
+   metadata).
+3. **Numbers refresh.** The requirement count (127), threat count (32), and coverage table
    are generated from the specification repository. Re-run
    `python3 mappings/compute_coverage.py` and `python3 tools/generate_checklist.py` and update
-   Section 7 / the abstract if the working group changes the requirement set.
+   Section 8 / the abstract if the working group changes the requirement set.
 4. **arXiv metadata.** Suggested categories: cs.CR (primary), cs.AI, cs.SE. License: CC BY 4.0
    to match the specification.
 
