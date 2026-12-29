@@ -1,6 +1,6 @@
 # Coverage index
 
-**20 of 29 threats have a worked use case.** 14 submissions.
+**23 of 29 threats have a worked use case.** 15 submissions.
 
 Generated from the `threats:` frontmatter across this folder. Do not
 edit by hand: run `python3 tools/generate_use_case_coverage.py`.
@@ -10,14 +10,14 @@ edit by hand: run `python3 tools/generate_use_case_coverage.py`.
 | Family | Covered | |
 |---|---|---|
 | Instruction and goal manipulation | 0/3 | `░░░░░░░░░░░░░░░░░░░░` |
-| Memory, knowledge, and supply chain | 2/4 | `██████████░░░░░░░░░░` |
+| Memory, knowledge, and supply chain | 3/4 | `███████████████░░░░░` |
 | Identity, authority, and inter-agent trust | 4/4 | `████████████████████` |
-| Tools, actions, and effects | 2/4 | `██████████░░░░░░░░░░` |
+| Tools, actions, and effects | 3/4 | `███████████████░░░░░` |
 | Data exposure | 1/1 | `████████████████████` |
 | Autonomy, drift, and lifecycle | 3/3 | `████████████████████` |
 | Record integrity and resilience | 4/5 | `████████████████░░░░` |
 | Human oversight and disclosure | 2/2 | `████████████████████` |
-| Output quality and availability | 2/3 | `█████████████░░░░░░░` |
+| Output quality and availability | 3/3 | `████████████████████` |
 
 ## Threats with no use case yet
 
@@ -29,11 +29,8 @@ A submission covering one of these helps most.
 | Instruction and goal manipulation | `bent-goals` | Poisoned or bent goals |
 | Instruction and goal manipulation | `system-prompt-leakage` | System prompt leakage |
 | Memory, knowledge, and supply chain | `memory-poisoning` | Memory and context poisoning |
-| Memory, knowledge, and supply chain | `rag-weakness` | Vector, embedding or retrieval weakness |
 | Tools, actions, and effects | `unsafe-actuation` | Unsafe actuation |
-| Tools, actions, and effects | `improper-output-handling` | Improper output handling |
 | Record integrity and resilience | `coverage-decay` | Coverage decay |
-| Output quality and availability | `misinformation` | Misinformation or hallucination |
 
 ## Every threat
 
@@ -43,17 +40,17 @@ A submission covering one of these helps most.
 | Instruction and goal manipulation | `bent-goals` | — |
 | Instruction and goal manipulation | `system-prompt-leakage` | — |
 | Memory, knowledge, and supply chain | `memory-poisoning` | — |
-| Memory, knowledge, and supply chain | `rag-weakness` | — |
+| Memory, knowledge, and supply chain | `rag-weakness` | `design-system-ui-hallucination` |
 | Memory, knowledge, and supply chain | `model-poisoning` | `credit-decisioning` |
 | Memory, knowledge, and supply chain | `supply-chain-poisoning` | `credit-decisioning`, `frontier-lab-agent-collective`, `privileged-software-change` |
 | Identity, authority, and inter-agent trust | `identity-abuse` | `account-takeover-stolen-credentials`, `agentic-cross-border-payments`, `credit-decisioning`, `deepfake-biometric`, `deepfake-interview-insider`, `frontier-lab-agent-collective`, `license-piracy-agent`, `pig-butchering`, `privileged-software-change` |
-| Identity, authority, and inter-agent trust | `context-blind-authorization` | `agent-exceeds-principal-clearance`, `agentic-cross-border-payments`, `frontier-lab-agent-collective`, `privileged-software-change`, `provider-replacement-live-mandate`, `rogue-internal-agent-pii` |
+| Identity, authority, and inter-agent trust | `context-blind-authorization` | `agent-exceeds-principal-clearance`, `agentic-cross-border-payments`, `design-system-ui-hallucination`, `frontier-lab-agent-collective`, `privileged-software-change`, `provider-replacement-live-mandate`, `rogue-internal-agent-pii` |
 | Identity, authority, and inter-agent trust | `excessive-agency` | `account-takeover-stolen-credentials`, `agent-exceeds-principal-clearance`, `agentic-cross-border-payments`, `deepfake-interview-insider`, `frontier-lab-agent-collective`, `privileged-software-change`, `provider-replacement-live-mandate`, `rogue-internal-agent-pii`, `shopping-agent` |
 | Identity, authority, and inter-agent trust | `insecure-inter-agent-comms` | `agentic-cross-border-payments`, `frontier-lab-agent-collective` |
 | Tools, actions, and effects | `tool-misuse` | `agentic-cross-border-payments`, `license-piracy-agent` |
 | Tools, actions, and effects | `unexpected-code-execution` | `frontier-lab-agent-collective` |
 | Tools, actions, and effects | `unsafe-actuation` | — |
-| Tools, actions, and effects | `improper-output-handling` | — |
+| Tools, actions, and effects | `improper-output-handling` | `design-system-ui-hallucination` |
 | Data exposure | `data-exfiltration` | `account-takeover-stolen-credentials`, `agent-exceeds-principal-clearance`, `credit-decisioning`, `frontier-lab-agent-collective`, `rogue-internal-agent-pii` |
 | Autonomy, drift, and lifecycle | `autonomy-creep` | `agentic-cross-border-payments`, `shopping-agent` |
 | Autonomy, drift, and lifecycle | `behavioral-drift` | `credit-decisioning`, `frontier-lab-agent-collective` |
@@ -61,11 +58,11 @@ A submission covering one of these helps most.
 | Record integrity and resilience | `audit-tampering` | `agentic-cross-border-payments`, `frontier-lab-agent-collective`, `privileged-software-change`, `rogue-internal-agent-pii` |
 | Record integrity and resilience | `cascading-failure` | `privileged-software-change` |
 | Record integrity and resilience | `coverage-decay` | — |
-| Record integrity and resilience | `evidence-repudiation` | `agentic-cross-border-payments`, `credit-decisioning`, `deepfake-biometric`, `frontier-lab-agent-collective`, `privileged-software-change`, `provider-replacement-live-mandate`, `rogue-internal-agent-pii`, `shopping-agent` |
+| Record integrity and resilience | `evidence-repudiation` | `agentic-cross-border-payments`, `credit-decisioning`, `deepfake-biometric`, `design-system-ui-hallucination`, `frontier-lab-agent-collective`, `privileged-software-change`, `provider-replacement-live-mandate`, `rogue-internal-agent-pii`, `shopping-agent` |
 | Record integrity and resilience | `trust-opacity` | `account-takeover-stolen-credentials`, `deepfake-interview-insider`, `pig-butchering` |
 | Human oversight and disclosure | `approval-fatigue` | `deepfake-biometric`, `pig-butchering` |
 | Human oversight and disclosure | `undisclosed-ai` | `license-piracy-agent`, `pig-butchering` |
-| Output quality and availability | `misinformation` | — |
+| Output quality and availability | `misinformation` | `design-system-ui-hallucination` |
 | Output quality and availability | `hidden-bias` | `credit-decisioning` |
 | Output quality and availability | `unbounded-consumption` | `shopping-agent` |
 
@@ -79,6 +76,7 @@ A submission covering one of these helps most.
 | `credit-decisioning` | `model-poisoning`, `supply-chain-poisoning`, `scope-creep-lifecycle`, `behavioral-drift`, `identity-abuse`, `data-exfiltration`, `hidden-bias`, `evidence-repudiation` |
 | `deepfake-biometric` | `identity-abuse`, `approval-fatigue`, `evidence-repudiation` |
 | `deepfake-interview-insider` | `identity-abuse`, `excessive-agency`, `scope-creep-lifecycle`, `trust-opacity` |
+| `design-system-ui-hallucination` | `rag-weakness`, `improper-output-handling`, `misinformation`, `context-blind-authorization`, `evidence-repudiation` |
 | `frontier-lab-agent-collective` | `insecure-inter-agent-comms`, `audit-tampering`, `excessive-agency`, `context-blind-authorization`, `identity-abuse`, `unexpected-code-execution`, `data-exfiltration`, `supply-chain-poisoning`, `behavioral-drift`, `evidence-repudiation` |
 | `license-piracy-agent` | `identity-abuse`, `tool-misuse`, `undisclosed-ai` |
 | `pig-butchering` | `identity-abuse`, `approval-fatigue`, `undisclosed-ai`, `trust-opacity` |
