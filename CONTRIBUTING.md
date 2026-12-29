@@ -10,7 +10,7 @@ working-group consensus, and stewarded by the
 ## Ways to Contribute
 
 1. **Comment on the draft.** Anyone can comment during the public-comment period (open until
-   October 30, 2026). The working group reviews every comment and publishes a disposition:
+   December 31, 2026). The working group reviews every comment and publishes a disposition:
    accepted, rejected with rationale, or deferred.
 2. **Weigh in on open decisions.** Open working-group decisions are marked
    `[WG-INPUT NEEDED]` throughout the standard — search for that tag to find every one. Those

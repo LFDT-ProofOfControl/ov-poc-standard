@@ -3,7 +3,7 @@
 ## About the Standard
 
 **Open Verification: the Proof-of-Control Standard for Agents**
-Working Draft v0.1 — for public comment until October 30, 2026
+Working Draft v0.1 — for public comment until December 31, 2026
 
 This is a working draft, not a final standard. It will change based on member input,
 working-group deliberation, public comment, and implementation experience. It is stewarded by the
@@ -46,7 +46,7 @@ reference implementation, and the preprint all live there.
 
 **The timeline, and when the standard moves:**
 
-* **Until October 30, 2026: public comment.** The document is open for comment. The working
+* **Until December 31, 2026: public comment.** The document is open for comment. The working
   group reviews every comment and publishes the decision (accepted, rejected with rationale, or
   deferred).
 * **At the close of public comment: the standard moves to GitHub.** The normative core — the

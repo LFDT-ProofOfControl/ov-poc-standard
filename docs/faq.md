@@ -264,7 +264,7 @@ Hybrid costs 64 bytes more than post-quantum alone and covers both cases, making
 
 ## 13 · When will someone require this of me?
 
-Proof-of-Control is open for public comment through 30 October 2026. No buyer or regulator mandates it by name today, and four stakeholders already demand the evidence properties it produces.
+Proof-of-Control is open for public comment through December 31, 2026. No buyer or regulator mandates it by name today, and four stakeholders already demand the evidence properties it produces.
 
 | Who asks | What they ask today | When it reaches you |
 | --- | --- | --- |

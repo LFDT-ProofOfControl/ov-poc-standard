@@ -13,7 +13,7 @@
   <a href="https://advancedaisociety.org/"><img alt="Steward: Advanced AI Society" src="https://img.shields.io/badge/Steward-Advanced%20AI%20Society-cfff04.svg"></a>
 </p>
 
-> **Working Draft v0.1, open for public comment until October 30, 2026** — comment on the
+> **Working Draft v0.1, open for public comment until December 31, 2026** — comment on the
 > [Google Doc](https://docs.google.com/document/d/1EiiGDwLXvMxoSHp3Ru56AhR2u9gNd-6Fjs_CKZ4kU-w/edit?tab=t.0#heading=h.5cwdygy69mua)
 > Only the comments in the Google Doc will be addressed for the next Release. To avoid confusion, the Google Doc is the single source of truth. You can use GitHub for Discussion, but the final comments must be added to the Google Doc. You can also use Google Doc for discussion, which is preferable for this standard process. 
 
@@ -351,7 +351,7 @@ clarified wording, and crosswalk rows can go straight to a pull request.
 7. **Review.** A maintainer responds on the pull request. Normative changes go to the relevant
    domain working group for consensus and to the Distinguished Review Board for final sign-off
    ([Governance](docs/governance.md)), so a specification change can sit longer than an
-   editorial one. Comments filed during the public-comment period (open until October 30, 2026)
+   editorial one. Comments filed during the public-comment period (open until December 31, 2026)
    get a published disposition: accepted, rejected with rationale, or deferred.
 
 By opening a pull request you agree your contribution is licensed under
