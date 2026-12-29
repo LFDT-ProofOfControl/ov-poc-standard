@@ -22,8 +22,8 @@
 > [what we tested and how to contribute](paper/README.md).
 
 > **Get involved:** Proof-of-Control is developed in the open and stewarded by the
-> **[Advanced AI Society](https://advancedaisociety.org/)**. Join a working group, comment on
-> the draft, or become a member — **[sign up at advancedaisociety.org](https://advancedaisociety.org/)**.
+> **[Advanced AI Society](https://advancedaisociety.org/)**. Join a working group, or comment
+> on the draft — **[sign up at advancedaisociety.org](https://advancedaisociety.org/)**.
 
 ## What is Proof-of-Control?
 
