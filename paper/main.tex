@@ -1182,21 +1182,20 @@ confidence, and the record of what was applied and what was refused are in the
 repository, so the pass can be repeated or contradicted.
 
 \subsection{What came out}
-Figure~\ref{fig:coverage} and Table~\ref{tab:coverage} have the results, and
-two patterns are worth staring at.
+Figure~\ref{fig:coverage} and Table~\ref{tab:coverage} show the results one
+framework at a time. Five of the eight have no exact matches. The NIST risk
+framework ranks second in coverage at 59\%, yet all 75 of its matches are
+partial.
 
-The first is that the Partial column is enormous and the Exact column is
-nearly empty. \emph{Five of the eight frameworks have zero exact matches}, and
-the NIST risk framework---which scores 59\%, second highest overall---is one of
-them. Read that again, because it is the whole story of this paper in one
-number. These frameworks ask for nearly every control we ask for. What they do
-not ask for, essentially anywhere, is machine-made evidence that the control
-actually held, checkable by someone who does not trust you.
+How many of the 127 requirements have a counterpart anywhere in the eight
+frameworks? Counting each requirement once, 103 have at least one exact or
+partial match. Leaving out one framework at a time puts that count between
+100 and 103. Of the 24 requirements with no match, 15 are in the
+standard's chapter on Verifiability Tiers (C8).
 
-The second is where the None column bunches up: in the chapters about evidence
-properties, grading, and disclosure. No framework we coded grades evidence by
-how independently it can be verified, or requires you to write down what you
-are still asking people to take on faith.
+A partial match can reflect a difference in scope, in the detail a framework
+requires, or in the evidence it asks for. The ratings alone cannot tell us
+how often independent verification is the missing piece.
 
 \begin{figure}[t]
 \centering
@@ -1223,9 +1222,9 @@ Zero Trust (SP 800-207)~\cite{sp800207} & 8 & 46 & 73 & 43\% \\
 MITRE ATLAS~\cite{mitreatlas} & 0 & 38 & 89 & 30\% \\
 \bottomrule
 \end{tabular}
-\caption{Coverage of all 127 requirements, coded individually by one coder.
-The thin Exact column is the finding: frameworks want the controls, not
-operator-independent evidence that the controls held.}
+\caption{Preliminary coverage of 127 requirements by framework.
+Coverage counts both exact and partial matches. Some requirements inherit
+their section's rating.}
 \label{tab:coverage}
 \end{table}
 
@@ -1252,11 +1251,10 @@ not a replacement: it yields no measure of agreement, and its findings on
 citation quality and block-level coding apply to the sheet behind
 Table~\ref{tab:coverage} as it stands.
 
-\emph{The grain is coarser than it looks.} Coding is per requirement, but most
-sections are still coded uniformly across the requirements they contain, so the
-apparent resolution of the sheet exceeds its real resolution. The published
-crosswalks now summarize each section over the requirements beneath it and name
-the ones a framework does not reach.
+\emph{The grain is coarser than it looks.} The sheet lists each
+requirement separately, but most sections give every requirement the same
+rating. The published crosswalks now summarize each section over the
+requirements beneath it and name the ones a framework does not reach.
 
 \emph{We only looked one way.} We did not measure what those frameworks
 require that \emph{we} miss---and there is plenty: organizational governance
