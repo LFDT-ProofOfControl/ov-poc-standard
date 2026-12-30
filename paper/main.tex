@@ -125,7 +125,7 @@ snapshot'' says nothing about what the machine actually went on to do---and we
 show what you have to add to fix it. Then we built the thing and measured it.
 The software costs \SI{201}{\micro\second} per action, about one percent of
 our budget. Checking the path an agent took costs the same whether the path is
-ten steps or five thousand. Eleven attacks work against the naive design and fail
+ten steps or fifty thousand. Eleven attacks work against the naive design and fail
 against ours---and three of them were defects in our own implementation,
 found by review rather than by design. We also
 measure what we did not expect: a monitor that watches the whole path refuses
@@ -607,21 +607,21 @@ framerule=0.4pt, breaklines]{json}
   "iss": "https://verifier.trusted-attestation.org",
   "iat": 1773532800,
   "nonce": "0x8f93e2a110c49b",
-  "eat_profile": "https://standards.org/poc/v1",
+  "eat_profile": "https://advancedaisociety.org/poc/v0.1",
   "poc_claims": {
     "agent_id": "did:web:enterprise.com:agents:finance-agent-04",
     "initiating_user": "user:auth0|84f12a9e",
-    "agbom_digest": "sha256:7f8a...5f6a",
+    "agbom_digest": "sha-256:7f8a...5f6a",
     "interception_point": "PRE_CALL_TOOL_INVOCATION",
     "step_index": 3,
-    "merkle_root": "0x2c3d...2c3d",
-    "policy_bundle_hash": "sha256:e3b0...b855",
+    "merkle_root": "sha-256:2c3d...2c3d",
+    "policy_bundle_hash": "sha-256:e3b0...b855",
     "target_resource": "api.bank.com/v1/payments",
-    "canonical_snapshot_hash": "sha256:a4b3...a1b2",
+    "canonical_snapshot_hash": "sha-256:a4b3...a1b2",
     "verdict": "ALLOW"
   },
   "submods": {
-    "hardware_attestation": {
+    "attestation": {
       "platform": "INTEL_TDX",
       "mr_config": "0x1a2b3c4d5e6f...",
       "attestation_signature": "0x30440220..."
@@ -631,9 +631,10 @@ framerule=0.4pt, breaklines]{json}
 \end{minted}
 \caption{A \poc{} Evidence token (EAT, JWT rendering) emitted at the
 pre-call tool-invocation hook. Claim-by-claim definitions follow in
-Table~\ref{tab:claims} below. Two claims the table defines,
-\texttt{chain\_head} and \texttt{tree\_size}, are absent from this token;
-both are carried once the log of \S\ref{sec:merkle} is in use.}
+Table~\ref{tab:claims} below. For brevity, several required schema fields
+(\texttt{chain\_head}, \texttt{tree\_size}, \texttt{path\_summary\_hash},
+\texttt{alg}, and the detached \texttt{signature}) are omitted here; full
+schema-validated examples appear in \texttt{schema/vectors/}.}
 \label{lst:eat}
 \vspace{1.2em}
 \centering\scriptsize
@@ -975,13 +976,21 @@ paperwork does not describe.
 
 \begin{theorem}[Tickets give you execution fidelity]
 \label{thm:fidelity}
-Suppose for each \textsc{allow} the enclave issues
-$c = \mathrm{Sign}_{k_{\mathcal{E}}}(H(\sigma^{\mathrm{snap}}) \,\|\, r
-\,\|\, \mathrm{nonce})$, and a compliant $R$ acts only when the request
-carries a $c$ that (i)~verifies under an enclave key whose measurement matches
-the published value, (ii)~names $R$'s own resource, (iii)~carries an unused
-nonce, and (iv)~matches the request itself against
-$H(\sigma^{\mathrm{snap}})$. Then for any polynomial-time $\mathcal{A}$,
+Let $k_{\mathcal{E}} = k_{\mathrm{AE}}$ denote the enclave signing key, and
+suppose signatures over tokens and tickets are domain-separated. For each
+\textsc{allow} at step $t$ with signed token $\tau_t$, suppose the enclave
+issues a capability ticket
+\[
+c = \mathrm{Sign}_{k_{\mathcal{E}}}\!\left(
+  H(\sigma^{\mathrm{snap}}) \,\|\, H(a) \,\|\, r \,\|\,
+  t \,\|\, H(\tau_t) \,\|\, \mathrm{nonce}\right),
+\]
+where $H(a)$ is the canonical digest of the outbound action $a$, and a
+compliant $R$ acts only when the request carries a $c$ that (i)~verifies under
+an enclave key whose measurement matches the published value, (ii)~names $R$'s
+own resource, (iii)~carries an unused nonce, and (iv)~matches the request
+itself against $H(a)$ (or $H(\sigma^{\mathrm{snap}})$ when $R$ holds the
+snapshot). Then for any polynomial-time $\mathcal{A}$,
 \[
 \Pr[\mathcal{A} \text{ wins } \mathsf{Exp}^{\mathrm{fid}}]
 \;\le\; \mathbf{Adv}^{\mathrm{EUF\text{-}CMA}}_{\mathrm{Sig}}(\mathcal{A})
@@ -993,15 +1002,18 @@ under (A1), (B1), (C1).
 \begin{proof}[Proof sketch]
 Say $\mathcal{A}$ wins: $R$ did $e$, and no token describes $e$ at $r$. By
 check~(i) the ticket verified under the enclave key, which by (B1) never
-leaves and by (C1) is tied to the attested measurement. So either
+leaves and by (C1) is tied to the attested measurement. Domain separation rules
+out presenting a signed evidence token in place of a ticket, so either
 $\mathcal{A}$ forged a signature---that case is bounded by
 $\mathbf{Adv}^{\mathrm{EUF\text{-}CMA}}$---or the enclave really issued the
 ticket. If it really issued it, then by check~(iv) the request that was
-carried out hashes to the digest inside the ticket. If the description had
-been of something other than $e$, two different descriptions would share a
-digest, which is bounded by $\mathbf{Adv}^{\mathrm{coll}}_{H}$. Otherwise the
-description \emph{is} of $e$; by check~(ii) the target matches; and the
-enclave only issues tickets alongside an \textsc{allow} token it also emits.
+carried out hashes to the action digest inside the ticket (derived inside the
+enclave from the same $\sigma^{\mathrm{snap}}$ committed in $\tau_t$). If the
+description had been of something other than $e$, two different inputs would
+share a digest, which is bounded by $\mathbf{Adv}^{\mathrm{coll}}_{H}$.
+Otherwise the description \emph{is} of $e$; by check~(ii) the target matches;
+and the tuple $(t, H(\tau_t))$ binds $c$ uniquely to the \textsc{allow} token
+$\tau_t$ emitted at step $t$ (defeating ticket--record mispairing, Attack~A11).
 So $e$ is evidenced---contradiction. Check~(iii) stops a ticket being reused
 for a second effect. \end{proof}
 
@@ -1626,9 +1638,10 @@ ones that transfer.
 
 Figure~\ref{fig:retention} puts that in units anyone can budget for. A fleet
 of a thousand agents taking a hundred actions each per day, kept for the seven
-years a regulator might ask about, comes to \SI{0.24}{\tera\byte} classically
-and \SI{2.65}{\tera\byte} post-quantum. The multiplier is 38 on the
-signature and about eleven on the whole record; the absolute number is a couple
+years a regulator might ask about, comes to \SI{0.34}{\tera\byte} classically
+and \SI{2.75}{\tera\byte} post-quantum (\SI{2.82}{\tera\byte} hybrid;
+\texttt{impl/results/ops.json}). The multiplier is 38 on the
+signature and about eight on the whole record; the absolute number is a couple
 of terabytes, which is to say the frightening-sounding factor turns out to be a
 rounding error on a storage invoice. We would rather have measured that than
 argued about it.
@@ -1637,7 +1650,7 @@ argued about it.
 \centering
 \includegraphics[width=0.88\linewidth]{figures/chart-retention.pdf}
 \caption{What keeping the evidence costs, for a realistic fleet. Post-quantum
-signatures multiply the bill by about eleven; the bill is small enough that it
+signatures multiply the bill by about eight; the bill is small enough that it
 does not matter.}
 \label{fig:retention}
 \end{figure}
