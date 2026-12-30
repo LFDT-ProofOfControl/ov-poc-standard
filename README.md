@@ -8,12 +8,12 @@
 
 <p align="center">
   <a href="https://www.apache.org/licenses/LICENSE-2.0"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"></a>
-  <a href="0.1/en/0x01-Frontispiece.md"><img alt="Status: Working Draft v0.1 (public comment)" src="https://img.shields.io/badge/Status-Working_Draft_v0.1_(public_comment)-orange.svg"></a>
+  <a href="0.1/en/0x01-Frontispiece.md"><img alt="Status: Working Draft v1.0 (public comment)" src="https://img.shields.io/badge/Status-Working_Draft_v1.0_(public_comment)-orange.svg"></a>
   <a href="0.1/en"><img alt="Requirements: 127" src="https://img.shields.io/badge/Requirements-127-cfff04.svg"></a>
   <a href="https://advancedaisociety.org/"><img alt="Steward: Advanced AI Society" src="https://img.shields.io/badge/Steward-Advanced%20AI%20Society-cfff04.svg"></a>
 </p>
 
-> **Working Draft v0.1, open for public comment until December 31, 2026** — comment on the
+> **Working Draft v1.0, open for public comment until December 31, 2026** — comment on the
 > [Google Doc](https://docs.google.com/document/d/1EiiGDwLXvMxoSHp3Ru56AhR2u9gNd-6Fjs_CKZ4kU-w/edit?tab=t.0#heading=h.5cwdygy69mua)
 > Only the comments in the Google Doc will be addressed for the next Release. To avoid confusion, the Google Doc is the single source of truth. You can use GitHub for Discussion, but the final comments must be added to the Google Doc. You can also use Google Doc for discussion, which is preferable for this standard process. 
 
@@ -249,7 +249,7 @@ in [`mappings/`](mappings/README.md). *(Draft seed coding, pending working-group
 
 ```text
 /
-├── 0.1/en/     <- the standard: chapters C1–C10 + appendices A–E  (Working Draft v0.1)
+├── 0.1/en/     <- the standard: chapters C1–C10 + appendices A–E  (Working Draft v1.0)
 ├── schema/     <- the evidence claim set: CDDL, JSON Schema, canonical form, test vectors
 ├── impl/       <- reference implementation, attack harness, benchmarks
 ├── checklist/  <- the audit checklist as CSV and JSON (generated)
@@ -260,7 +260,7 @@ in [`mappings/`](mappings/README.md). *(Draft seed coding, pending working-group
 ├── images/     <- banner, artwork, and generated diagrams
 ```
 
-Proof-of-Control uses `v<MAJOR>.<MINOR>` versioning; released folders are locked, mirroring [OWASP ASVS](https://github.com/OWASP/ASVS)/[AISVS](https://github.com/OWASP/AISVS) ([RELEASE.md](RELEASE.md)). Version 1.0 is targeted for **February 1, 2027** ([roadmap](docs/roadmap.md)).
+Proof-of-Control uses `v<MAJOR>.<MINOR>` versioning; released folders are locked, mirroring [OWASP ASVS](https://github.com/OWASP/ASVS)/[AISVS](https://github.com/OWASP/AISVS) ([RELEASE.md](RELEASE.md)). The stable Version 1.0 is targeted for **February 1, 2027** ([roadmap](docs/roadmap.md)).
 
 **Referencing requirements:** `C<chapter>.<section>.<requirement>`, version-qualified as `v0.1-C4.1.4`:
 
