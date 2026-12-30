@@ -98,7 +98,7 @@ protected as a trademark, so only systems assessed as conformant may claim it.
 
 ## Change Control and Versioning
 
-The standard is versioned. Version 1.0 is targeted for February 1, 2027
+The standard is versioned. The stable Version 1.0 is targeted for February 1, 2027
 ([Roadmap and timeline](roadmap.md)). After 1.0, changes are proposed and
 ratified through the working-group process and released as numbered versions, so a conformance
 claim always references a specific version. The published repository

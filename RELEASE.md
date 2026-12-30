@@ -12,12 +12,12 @@ approach used by [OWASP ASVS](https://github.com/OWASP/ASVS) and
 
 ```text
 /
-├── 0.1/        <- Working Draft v0.1.x (public comment, in progress)
+├── 0.1/        <- Working Draft v1.0 (public comment, in progress)
 ```
 
 ## Current Status
 
-The current version is **v1.0**, open for public comment until
+The current version is **Working Draft v1.0**, open for public comment until
 December 31, 2026.
 
 | Milestone | Target |

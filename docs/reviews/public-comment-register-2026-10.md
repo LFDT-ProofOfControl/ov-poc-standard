@@ -20,6 +20,9 @@ are not in it.
 and the front-page labels were changed to match, and #86 was resolved on that basis. The
 paragraph above is left as written.
 
+*Note added 2026-12-29:* the Owner changed the label to Working Draft v1.0. The stable
+Version 1.0 is still planned for February 1, 2027. The note of 2026-10-07 is left as written.
+
 ## Resolved by a pull request
 
 | Issue | Raised by | Sections | What it asked | Disposition |
