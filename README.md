@@ -367,3 +367,4 @@ The specification is licensed under the **[Apache License 2.0](https://www.apach
 ---
 
 <p align="center"><i>Proof-of-Control is stewarded by the <a href="https://advancedaisociety.org/">Advanced AI Society</a>.<br/>Help build the evidence layer for AI governance — <b><a href="https://advancedaisociety.org/">join at advancedaisociety.org</a></b>.</i></p> <!--aais-allow-->
+
